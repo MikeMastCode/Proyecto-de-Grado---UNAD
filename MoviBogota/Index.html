@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoviBogotá - Movilidad Inteligente</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+
+</head>
+
+
+<body>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div>
+
+      <div class="logo">
+        <h1>MoviBogotá</h1>
+        <p>Movilidad Inteligente</p>
+      </div>
+
+      <div class="menu">
+        <div class="menu">
+
+  <button onclick="irPagina('index.html')">
+    Dashboard
+  </button>
+
+  <button onclick="irPagina('rutas.html')">
+    Rutas Óptimas
+  </button>
+
+  <button onclick="irPagina('trafico.html')">
+    Tráfico en Tiempo Real
+  </button>
+
+  <button onclick="irPagina('prediccion.html')">
+    Predicción IA
+  </button>
+
+  <button onclick="irPagina('historial.html')">
+    Historial
+  </button>
+
+  <button onclick="irPagina('configuracion.html')">
+    Configuración
+  </button>
+
+</div>
+      </div>
+
+    </div>
+
+    <button class="search-btn">
+      Cerrar sesión
+    </button>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <div class="topbar">
+      <h2>Bienvenido 👋</h2>
+      <p>🌤 Bogotá - 18°C</p>
+    </div>
+
+    <div class="dashboard">
+
+      <!-- LEFT -->
+
+      <div class="left-panel">
+
+        <div class="card">
+
+          <h3>Buscar Ruta</h3>
+
+        <input type="text" id="origen" placeholder="Ej: Suba, Bogotá">
+
+        <input type="text" id="destino" placeholder="Ej: Chapinero, Bogotá">
+
+          <select>
+            <option>Salir ahora</option>
+            <option>Salir en 30 min</option>
+            <option>Hora pico</option>
+          </select>
+
+          <button class="search-btn" onclick="buscarRuta()">
+            Buscar Ruta
+          </button>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Rutas Recomendadas</h3>
+
+          <div class="traffic-level">
+            <span>Ruta óptima</span>
+            <span class="green">25 min</span>
+          </div>
+
+          <div class="traffic-level">
+            <span>Ruta alterna</span>
+            <span class="yellow">35 min</span>
+          </div>
+
+          <div class="traffic-level">
+            <span>Ruta congestionada</span>
+            <span class="red">50 min</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MAPA -->
+
+      <div class="map-container">
+        <div id="map"></div>
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="right-panel">
+
+        <div class="card">
+
+          <h3>Estado del Tráfico</h3>
+
+          <div class="traffic-level">
+            <span>Fluido</span>
+            <span class="green">30%</span>
+          </div>
+
+          <div class="traffic-level">
+            <span>Moderado</span>
+            <span class="yellow">45%</span>
+          </div>
+
+          <div class="traffic-level">
+            <span>Congestionado</span>
+            <span class="red">25%</span>
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Predicción IA</h3>
+
+          <p class="prediction">
+            Alta congestión esperada entre 7:00 AM y 9:00 AM
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Alertas</h3>
+
+          <div class="alert">
+            ⚠ Accidente en Av. Caracas
+          </div>
+
+          <div class="alert">
+            🚧 Obras en Calle 80
+          </div>
+
+          <div class="alert">
+            🚦 Tráfico alto en Autopista Norte
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LEAFLET -->
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- JS -->
+
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+</body>
+</html>
